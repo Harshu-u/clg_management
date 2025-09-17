@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { YEARS, SEMESTERS } from "@/lib/constants";
 import type { CourseWithRelations } from "@/types";
+import type { Department } from "@shared/schema";
 
 const courseFormSchema = z.object({
   courseCode: z.string().min(1, "Course code is required"),
@@ -37,7 +38,7 @@ export default function CourseForm({ course, onSuccess, onCancel }: CourseFormPr
   const isEdit = !!course;
 
   // Fetch departments
-  const { data: departments = [] } = useQuery({
+  const { data: departments = [] } = useQuery<Department[]>({
     queryKey: ["/api/departments"],
     retry: false,
   });

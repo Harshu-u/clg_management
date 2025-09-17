@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { FACULTY_STATUSES } from "@/lib/constants";
 import type { FacultyWithRelations } from "@/types";
+import type { Department } from "@shared/schema";
 
 const facultyFormSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -41,7 +42,7 @@ export default function FacultyForm({ faculty, onSuccess, onCancel }: FacultyFor
   const isEdit = !!faculty;
 
   // Fetch departments
-  const { data: departments = [] } = useQuery({
+  const { data: departments = [] } = useQuery<Department[]>({
     queryKey: ["/api/departments"],
     retry: false,
   });

@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { YEARS, SEMESTERS, STUDENT_STATUSES } from "@/lib/constants";
 import type { StudentWithRelations } from "@/types";
+import type { Department } from "@shared/schema";
 
 const studentFormSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -40,7 +41,7 @@ export default function StudentForm({ student, onSuccess, onCancel }: StudentFor
   const isEdit = !!student;
 
   // Fetch departments
-  const { data: departments = [] } = useQuery({
+  const { data: departments = [] } = useQuery<Department[]>({
     queryKey: ["/api/departments"],
     retry: false,
   });
@@ -176,7 +177,7 @@ export default function StudentForm({ student, onSuccess, onCancel }: StudentFor
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {departments.map((dept: any) => (
+                    {departments.map((dept) => (
                       <SelectItem key={dept.id} value={dept.id}>
                         {dept.name}
                       </SelectItem>
